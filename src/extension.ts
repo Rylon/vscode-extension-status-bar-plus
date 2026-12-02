@@ -3,6 +3,8 @@
 import * as vscode from 'vscode';
 import { activateWorktreeIndicator } from './worktree';
 
+const lineCounterEnabledSetting = 'statusBarPlus.lineCounter.enabled';
+
 let statusBarItem: vscode.StatusBarItem;
 
 // this method is called when your extension is activated
@@ -35,7 +37,12 @@ export function activate(context: vscode.ExtensionContext) {
   context.subscriptions.push(
     statusBarItem,
     vscode.window.onDidChangeActiveTextEditor(updateStatusBarItemState),
-    vscode.window.onDidChangeTextEditorSelection(updateStatusBarItemState)
+    vscode.window.onDidChangeTextEditorSelection(updateStatusBarItemState),
+    vscode.workspace.onDidChangeConfiguration(event => {
+      if (event.affectsConfiguration(lineCounterEnabledSetting)) {
+        updateStatusBarItemState();
+      }
+    })
   );
 
   // Update the statusbar item's state immediately.
@@ -50,8 +57,8 @@ export function deactivate() {}
 export function updateStatusBarItemState() {
   const editor = vscode.window.activeTextEditor;
 
-  if (!editor) {
-    // If there is no editor window open right now, hide the statusbar item.
+  if (!editor || !vscode.workspace.getConfiguration().get<boolean>(lineCounterEnabledSetting, true)) {
+    // If there is no editor window open right now, or the user has turned the counter off, hide the statusbar item.
     statusBarItem.hide();
     return;
   }

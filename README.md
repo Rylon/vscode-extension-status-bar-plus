@@ -35,6 +35,15 @@ You can also click on the indicator to see a list of the available worktrees (in
   <img src="worktrees-2.png" alt="Example of the worktree indicator, showing inside a worktree" width="406">
 </p>
 
+## Settings
+
+Both features are on by default, but you can configure this in your settings:
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| `statusBarPlus.lineCounter.enabled` | `true` | Show the line and column counter. |
+| `statusBarPlus.worktreeIndicator.enabled` | `true` | Show the Git worktree indicator. |
+
 ## Release Notes
 
 ### 1.4.0

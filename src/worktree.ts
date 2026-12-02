@@ -4,6 +4,7 @@ import * as vscode from 'vscode';
 import type { API, GitExtension, Repository, RepositoryKind, Worktree } from './git';
 
 const openWorktreeCommand = 'status-bar-plus.openWorktree';
+const worktreeIndicatorEnabledSetting = 'statusBarPlus.worktreeIndicator.enabled';
 
 export async function activateWorktreeIndicator(context: vscode.ExtensionContext) {
   const git = await getGitApi();
@@ -33,6 +34,11 @@ export async function activateWorktreeIndicator(context: vscode.ExtensionContext
   };
 
   const update = () => {
+    if (!vscode.workspace.getConfiguration().get<boolean>(worktreeIndicatorEnabledSetting, true)) {
+      statusBarItem.hide();
+      return;
+    }
+
     const repository = activeRepository();
     const indicator = repository && worktreeIndicator(repository.kind, repository.rootUri.fsPath, repository.state.worktrees);
     if (!indicator) {
@@ -64,6 +70,11 @@ export async function activateWorktreeIndicator(context: vscode.ExtensionContext
       }
     }),
     vscode.window.onDidChangeActiveTextEditor(update),
+    vscode.workspace.onDidChangeConfiguration(event => {
+      if (event.affectsConfiguration(worktreeIndicatorEnabledSetting)) {
+        update();
+      }
+    }),
     git.onDidOpenRepository(repository => {
       listenToRepository(repository);
       update();

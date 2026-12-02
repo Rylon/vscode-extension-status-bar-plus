@@ -23,6 +23,23 @@
   "activationEvents": [
     "onStartupFinished"
   ],
+  "contributes": {
+    "configuration": {
+      "title": "StatusBar+",
+      "properties": {
+        "statusBarPlus.lineCounter.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the line and column counter, along with the line and character counts of the current selections."
+        },
+        "statusBarPlus.worktreeIndicator.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Git worktree indicator next to the branch name, for easily switching between the main checkout and its worktrees."
+        }
+      }
+    }
+  },
   "main": "./out/extension.js",
   "scripts": {
     "vscode:prepublish": "npm run compile",
