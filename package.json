@@ -3,7 +3,7 @@
   "displayName": "StatusBar+",
   "description": "StatusBar+ is a small extension which adds a couple of useful items to your VS Code statusbar, including a better line and column counter, and Git worktree indicators.",
   "icon": "icon.png",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "publisher": "rylon",
   "repository": {
     "type": "git",
